@@ -432,85 +432,150 @@
 //     }
 //     return 0;
 // }
+
+// ================================= Dynamic Array ========================= //
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// /*
+//  * This stores the total number of books in each shelf.
+//  */
+// int *total_number_of_books;
+
+// /*
+//  * This stores the total number of pages in each book of each shelf.
+//  * The rows represent the shelves and the columns represent the books.
+//  */
+// int **total_number_of_pages;
+// int main()
+// {
+//     int total_number_of_shelves;
+//     scanf("%d", &total_number_of_shelves);
+
+//     total_number_of_books = (int *)calloc(total_number_of_shelves, sizeof(int));
+
+//     total_number_of_pages = (int **)malloc(total_number_of_shelves * sizeof(int *));
+
+//     for (int i = 0; i < total_number_of_shelves; i++)
+//     {
+//         total_number_of_pages[i] = (int *)calloc(total_number_of_books[i], sizeof(int));
+//     }
+
+//     int total_number_of_queries;
+//     scanf("%d", &total_number_of_queries);
+
+//     while (total_number_of_queries--)
+//     {
+
+//         int type_of_query;
+//         scanf("%d", &type_of_query);
+
+//         if (type_of_query == 1)
+//         {
+//             /*
+//              * Process the query of first type here.
+//              */
+//             int x, y;
+//             scanf("%d %d", &x, &y);
+//             total_number_of_books[x]++;
+//             total_number_of_pages[x] = (int *)realloc(total_number_of_pages[x], total_number_of_books[x] * sizeof(int));
+
+//             total_number_of_pages[x][total_number_of_books[x] - 1] = y;
+//         }
+//         else if (type_of_query == 2)
+//         {
+//             int x, y;
+//             scanf("%d %d", &x, &y);
+//             printf("%d\n", *(*(total_number_of_pages + x) + y));
+//         }
+//         else
+//         {
+//             int x;
+//             scanf("%d", &x);
+//             printf("%d\n", *(total_number_of_books + x));
+//         }
+//     }
+
+//     if (total_number_of_books)
+//     {
+//         free(total_number_of_books);
+//     }
+
+//     for (int i = 0; i < total_number_of_shelves; i++)
+//     {
+//         if (*(total_number_of_pages + i))
+//         {
+//             free(*(total_number_of_pages + i));
+//         }
+//     }
+
+//     if (total_number_of_pages)
+//     {
+//         free(total_number_of_pages);
+//     }
+
+//     return 0;
+// }
+
+// ================== sort strings ========================= //
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+int lexicographic_sort(const char *a, const char *b)
+{
+}
 
-/*
- * This stores the total number of books in each shelf.
- */
-int *total_number_of_books;
+int lexicographic_sort_reverse(const char *a, const char *b)
+{
+}
 
-/*
- * This stores the total number of pages in each book of each shelf.
- * The rows represent the shelves and the columns represent the books.
- */
-int **total_number_of_pages;
+int sort_by_number_of_distinct_characters(const char *a, const char *b)
+{
+}
+
+int sort_by_length(const char *a, const char *b)
+{
+}
+
+void string_sort(char **arr, const int len, int (*cmp_func)(const char *a, const char *b))
+{
+}
+
 int main()
 {
-    int total_number_of_shelves;
-    scanf("%d", &total_number_of_shelves);
+    int n;
+    scanf("%d", &n);
 
-    total_number_of_books = (int *)calloc(total_number_of_shelves, sizeof(int));
+    char **arr;
+    arr = (char **)malloc(n * sizeof(char *));
 
-    total_number_of_pages = (int **)malloc(total_number_of_shelves * sizeof(int *));
-
-    for (int i = 0; i < total_number_of_shelves; i++)
+    for (int i = 0; i < n; i++)
     {
-        total_number_of_pages[i] = (int *)calloc(total_number_of_books[i], sizeof(int));
+        *(arr + i) = malloc(1024 * sizeof(char));
+        scanf("%s", *(arr + i));
+        *(arr + i) = realloc(*(arr + i), strlen(*(arr + i)) + 1);
     }
 
-    int total_number_of_queries;
-    scanf("%d", &total_number_of_queries);
+    string_sort(arr, n, lexicographic_sort);
+    for (int i = 0; i < n; i++)
+        printf("%s\n", arr[i]);
+    printf("\n");
 
-    while (total_number_of_queries--)
+    string_sort(arr, n, lexicographic_sort_reverse);
+    for (int i = 0; i < n; i++)
+        printf("%s\n", arr[i]);
+    printf("\n");
+
+    string_sort(arr, n, sort_by_length);
+    for (int i = 0; i < n; i++)
     {
-
-        int type_of_query;
-        scanf("%d", &type_of_query);
-
-        if (type_of_query == 1)
-        {
-            /*
-             * Process the query of first type here.
-             */
-            int x, y;
-            scanf("%d %d", &x, &y);
-            total_number_of_books[x]++;
-            total_number_of_pages[x] = (int *)realloc(total_number_of_pages[x], total_number_of_books[x] * sizeof(int));
-
-            total_number_of_pages[x][total_number_of_books[x] - 1] = y;
-        }
-        else if (type_of_query == 2)
-        {
-            int x, y;
-            scanf("%d %d", &x, &y);
-            printf("%d\n", *(*(total_number_of_pages + x) + y));
-        }
-        else
-        {
-            int x;
-            scanf("%d", &x);
-            printf("%d\n", *(total_number_of_books + x));
-        }
+        printf("%s\n", arr[i]);
     }
+    printf("\n");
 
-    if (total_number_of_books)
-    {
-        free(total_number_of_books);
-    }
-
-    for (int i = 0; i < total_number_of_shelves; i++)
-    {
-        if (*(total_number_of_pages + i))
-        {
-            free(*(total_number_of_pages + i));
-        }
-    }
-
-    if (total_number_of_pages)
-    {
-        free(total_number_of_pages);
-    }
-
-    return 0;
+    string_sort(arr, n, sort_by_number_of_distinct_characters);
+    for (int i = 0; i < n; i++)
+        printf("%s\n", arr[i]);
+    printf("\n");
 }
